@@ -1,0 +1,142 @@
+\documentclass[twocolumn,aps,prd,superscriptaddress,nofootinbib,floatfix]{revtex4-2}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{color}
+\definecolor{ofraBronze}{RGB}{169,107,8}
+\usepackage{hyperref}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=ofraBronze,
+    citecolor=ofraBronze,
+    urlcolor=ofraBronze,
+    pdftitle={3D Multipole Falsification and Hardware Blueprint for a Tabletop Tungsten Split-Hemisphere Newton-Null Cavity},
+    pdfsubject={ofraMesseJ Technical Monograph MON-08A},
+    pdfauthor={ofraMesseJ (https://oframessej.com)}
+}
+
+\begin{document}
+
+\title{$3\mathrm{D}$ Multipole Falsification, Systematic-Error Budget, and Hardware Blueprint for a Tabletop Tungsten Split-Hemisphere Newton-Null Cavity}
+
+\author{ofraMesseJ}
+\email{research@oframessej.com}
+\homepage{https://oframessej.com}
+\affiliation{ofraMesseJ --- Foundational Models for Physical Reality (FMPR) \& Neuro-Symbolic Physics Division, \href{https://oframessej.com}{\texttt{https://oframessej.com}}}
+\date{December 13, 2026 --- ofraMesseJ Technical Monograph MON-08A --- DOI: \href{https://doi.org/10.5281/zenodo.25166815}{10.5281/zenodo.25166815}}
+
+\begin{abstract}
+In \textit{ofraMesseJ Technical Monograph MON-07}~\cite{ofraMesseJ:2026mon07}, an ideal spherical Newton-null cavity was shown to admit a 3D Earnshaw-breaking Yukawa vacuum trap $\Phi_Y(r)\propto\sinh(r/\lambda)/(r/\lambda)$ above $\lambda_{\mathrm{crit}}=1.54\;\mathrm{mm}$. Real machined split-hemisphere cavities, however, break Newton's shell theorem via $\pm 2\;\mu\mathrm{m}$ sphericity tolerances, equatorial seam gaps, access ports, and bulk density inhomogeneities ($\Delta\rho/\rho\sim 10^{-4}$). Here we build a 3D isoparametric Gauss--Legendre finite-element solver for a tabletop $99.95\%$ pure HIPped Tungsten ($\mathrm{W}$) prototype ($R_{\mathrm{in}}=25\;\mathrm{mm}$, $R_{\mathrm{out}}=65\;\mathrm{mm}$, $20.64\;\mathrm{kg}$) configured in an \textbf{ex-vacuum 3-axis cradle architecture}: only the Grade-3 proof sphere ($R_t=8.0\;\mathrm{mm}$, $41.28\;\mathrm{g}$) and monolithic $\mathrm{SiO}_2$ flexure are sealed inside a stationary concentric spherical fused-silica/Ti UHV lollipop cell ($R_{\mathrm{cell,in}}=19.5\;\mathrm{mm}$, $R_{\mathrm{cell,out}}=21.0\;\mathrm{mm}$, $P\le 10^{-8}\;\mathrm{Pa}$, $4,569\times$ Zoelly buckling safety, $\le 5.77\times 10^{-21}\;\mathrm{s^{-2}}$ $2f$ wall jitter leakage, zero Yukawa screening), while the 3-port W shell translates ex-vacuum without ever breaking UHV or disturbing the sensor. First, we prove symbolically and numerically that naive gap opening ($0.5\;\mathrm{mm}$ at $1\;\mathrm{mHz}$) is falsified by Newtonian $\ell=2$ leakage ($\mathrm{S/N}=1.7\times 10^{-5}$), while 2D planar ($z=0$) torsion pendulums hit an irreducible harmonic-ambiguity floor ($\mathrm{S/N}\approx 0.015$). Second, our \textbf{closed-sphere $2f=1\;\mathrm{mHz}$ triad translation ($X_0=3.0\;\mathrm{mm}$ along $(1,1,1)/\sqrt{3}$) + 3-cradle stiffness-trace protocol} ($\mathrm{Tr}\,\mathbf{K}$) across 24 Monte Carlo realizations including $10\;\mathrm{ppm}$ encoder drift and independent per-axis ($\pm 0.10\;\mu\mathrm{m}$) hemisphere/collar re-mating jitter across the three cradle orientations suppresses Newtonian leakage by $3.80\times 10^4\times$ ($\sigma_{N,95}=2.23\times 10^{-13}\;\mathrm{s^{-2}}$), yielding $\mathrm{S/N}_{\mathrm{sys}}=39\times$ ($319\times$ canonical) for Metric-Affine hypermomentum $J_H^\mu$ ($|\alpha_H|=2.5\times 10^{-4}$, $\lambda=10\;\mathrm{mm}$). We provide CAD-ready tolerances, a realistic \$49,050 benchtop BOM (\$28,000 HIPped W hemispheres + capacitive seam metrology) reaching $5\sigma$ sensitivity $|\alpha|=2.35\times 10^{-4}$ at $300\;\mathrm{K}$ ($3.46\times 10^{-5}$ at $4.2\;\mathrm{K}$), and a \$3,200 Phase-0 OFHC Copper calibration shell option (\$24,250 commissioning build).
+\end{abstract}
+
+\maketitle
+
+\section{Introduction \& Physical Challenge}
+
+Newton's shell theorem ($\mathbf{g}_N(\mathbf{r})\equiv\mathbf{0}$ inside $r<R_{\mathrm{in}}$) holds strictly only for a seamless, homogeneous sphere. In contrast, a massive spin-1 Proca fifth force~\cite{ofraMesseJ:2026mon07} generates an interior potential $V_Y(r) = V_Y(0)\sinh(r/\lambda)/(r/\lambda)$ whose positive Laplacian $\nabla^2 V_Y(0) > 0$ breaks Earnshaw's theorem. When building a real tabletop Tungsten ($\rho_{\mathrm{W}}=19,250\;\mathrm{kg/m^3}$) split-hemisphere cavity ($R_{\mathrm{in}}=25\;\mathrm{mm}$, $R_{\mathrm{out}}=65\;\mathrm{mm}$), four unavoidable symmetry-breaking imperfections leak Newtonian multipoles into the cavity: (i) equatorial mating seam gap ($g_{\mathrm{seam}}\approx 20\;\mu\mathrm{m}$) and split north-pole collar seam ($\le 15\;\mu\mathrm{m}$), (ii) three orthogonal $\varnothing 10.0\;\mathrm{mm}$ stalk-clearance ports, (iii) CNC/lapping figure errors ($\pm 2.0\;\mu\mathrm{m}$ across $\ell=1..4$), and (iv) bulk sintered/HIPped density inhomogeneity ($\Delta\rho/\rho\sim 10^{-4}$). Determining whether $1\;\mathrm{mHz}$ modulation can cleanly separate $\sinh(r/\lambda)/(r/\lambda)$ from these real-world Newtonian multipoles---without breaking UHV or disturbing the delicate $\mathrm{SiO}_2$ sensor during 3-axis re-indexing---is the central falsification gate of \texttt{MON-08A}.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.96\textwidth]{../figures/fig1_cavity_3d_multipole_leakage.pdf}
+\caption{\textbf{3D Multipole Falsification \& Protocol Discrimination:} (a) $1\;\mathrm{mHz}$ Yukawa-to-Newtonian signal ratio at $\lambda=10\;\mathrm{mm}$ ($|\alpha_H|=2.5\times 10^{-4}$): naive gap opening (A1) fails ($\mathrm{S/N}=1.7\times 10^{-5}$), 2D planar torsion protocols (A2, A3) hit the $z=0$ harmonic-ambiguity wall ($\mathrm{S/N}\approx 0.015$), and the 3-cradle stiffness trace (A4) achieves $\mathrm{S/N}_{\mathrm{sys}}=319\times$ canonical ($39\times$ MC 95\% with $\pm 0.10\;\mu\mathrm{m}$ re-mating). (b) 24-realization Monte Carlo machining + re-mating ensemble showing $3.80\times 10^4\times$ Newtonian trace suppression below $J_H^\mu$. (c) 3-cradle Yukawa trace signal vs.\ 95th-percentile Newtonian residual across $\lambda\in[2,50]\;\mathrm{mm}$.}
+\label{fig:cavity_mc}
+\end{figure*}
+
+\section{3D Isoparametric FEM Formulation \& 2D Ambiguity Theorem}
+
+\subsection{2D Planar Ambiguity vs.\ 3D Laplacian Trace}
+In SymPy, we verify an exact geometric obstruction for all horizontal torsion-pendulum experiments restricted to the equatorial plane $z=0$. Axisymmetric 3D harmonic Newtonian multipoles $\Phi_N^{(2k)}(\mathbf{r}) = c_{2k} r^{2k} P_{2k}(\cos\theta)$ satisfy $\nabla^2 \Phi_N^{(2k)} \equiv 0$, yet on $z=0$ they reduce to pure even radial monomials:
+\begin{equation}
+\left.\Phi_N^{(2)}\right|_{z=0} = -\frac{c_2}{2}(x^2+y^2), \qquad \left.\Phi_N^{(4)}\right|_{z=0} = 3c_4(x^2+y^2)^2,
+\end{equation}
+spanning the exact same planar radial basis $\{r^2, r^4, \dots\}$ as $\sinh(r/\lambda)/(r/\lambda) = 1 + \frac{r^2}{6\lambda^2} + \frac{r^4}{120\lambda^4} + \cdots$. Consequently, \emph{no horizontal 2D radial scan can distinguish an interior Yukawa potential from random $P_2, P_4$ Newtonian tolerances}. Only the full 3D trace of the gravity-gradient tensor separates them identically:
+\begin{equation}
+\mathrm{Tr}\,\mathbf{H}_N = \nabla^2\Phi_N \equiv 0, \qquad \mathrm{Tr}\,\mathbf{H}_Y = \nabla^2\Phi_Y = \frac{\Phi_Y}{\lambda^2} > 0.
+\end{equation}
+
+\subsection{Isoparametric Gauss--Legendre Cavity Mesh}
+To avoid voxel staircase artifacts at $\pm 2\;\mu\mathrm{m}$ tolerances, we map $(r,\theta,\phi)$ continuously onto a curved isoparametric Gauss--Legendre mesh ($N_r\times N_\theta\times N_\phi = 10\times 32\times 56$ canonical, $7\times 22\times 40$ MC) via $r(\xi,\theta,\phi) = R_{\mathrm{in}}(\theta,\phi) + \frac{1+\xi}{2}[R_{\mathrm{out}}(\theta,\phi)-R_{\mathrm{in}}(\theta,\phi)]$ with exact radial Jacobian and bulk $\Delta\rho/\rho = 10^{-4}$ modulation. On the ideal zero-tolerance shell ($M=20.884\;\mathrm{kg}$), the 3D mesh yields residual $|\mathbf{g}_N| = 5.72\times 10^{-22}\;\mathrm{m/s^2}$ and reproduces the analytical Yukawa potential to relative error $8.26\times 10^{-16}$.
+
+\begin{table}[t]
+\caption{Comparison of Four $1\;\mathrm{mHz}$ Modulation Protocols on the Ex-Vacuum 3-Port W Cavity ($\lambda=10\;\mathrm{mm}$, $|\alpha_H|=2.5\times 10^{-4}$).}
+\label{tab:protocols}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lccc}
+\toprule
+Protocol ($1\;\mathrm{mHz}$) & Newton Residual & Yukawa $J_H^\mu$ & $\mathrm{S/N}_{\mathrm{sys}}$ \\
+\midrule
+A1: Split Gap Open ($0.5\;\mathrm{mm}$) & $7.04\times 10^{-13}\;\mathrm{N\,m}$ & $1.19\times 10^{-17}\;\mathrm{N\,m}$ & $1.7\times 10^{-5}$ (Fail) \\
+A2: Octupole + 4-Ang + $z$-Flip & $8.11\times 10^{-14}\;\mathrm{N\,m}$ & $4.35\times 10^{-17}\;\mathrm{N\,m}$ & $5.4\times 10^{-4}$ (Fail) \\
+A3: $Y_{22}$ Rotor + 3-Stop & $6.94\times 10^{-16}\;\mathrm{N\,m}$ & $1.02\times 10^{-17}\;\mathrm{N\,m}$ & $0.015$ (2D Wall) \\
+\textbf{A4: 3-Cradle Trace (Canon.)} & $\mathbf{2.76\times 10^{-14}\;\mathrm{s^{-2}}}$ & $\mathbf{8.79\times 10^{-12}\;\mathrm{s^{-2}}}$ & $\mathbf{319\times}$ (\textbf{Pass}) \\
+\textbf{A4: 3-Cradle Trace (MC 95\%)} & $\mathbf{2.23\times 10^{-13}\;\mathrm{s^{-2}}}$ & $\mathbf{8.79\times 10^{-12}\;\mathrm{s^{-2}}}$ & $\mathbf{39\times}$ (\textbf{Pass}) \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\section{Falsification of Protocols A1--A3 \& Ex-Vacuum 3-Cradle Breakthrough (A4)}
+
+Table~\ref{tab:protocols} and Fig.~\ref{fig:cavity_mc}(a) quantify all four protocols on the canonical ex-vacuum 3-port W cavity ($g_{\mathrm{seam}}=20\;\mu\mathrm{m}$, split north collar $15\;\mu\mathrm{m}$, three orthogonal $\varnothing 10.0\;\mathrm{mm}$ ports, $\pm 2\;\mu\mathrm{m}$ $\ell=1..4$ figure, $\Delta\rho/\rho=10^{-4}$, $M=20.64\;\mathrm{kg}$):
+\begin{itemize}
+    \item \emph{Protocol~A1 (Falsified):} Opening the split hemispheres by $\pm 0.5\;\mathrm{mm}$ at $1\;\mathrm{mHz}$ injects a $7.04\times 10^{-13}\;\mathrm{N\cdot m}$ Newtonian $\ell=2$ torque, swamping $|\alpha_H|=2.5\times 10^{-4}$ ($\mathrm{S/N}=1.7\times 10^{-5}$).
+    \item \emph{Protocols~A2 \& A3 (2D Planar Wall):} Keeping the hemispheres closed and translating by $X_0=2.0\;\mathrm{mm}$ around a COM-balanced octupole with 4-angle indexing and $z$-inversion (A2) or spinning a pure-$Y_{22}$ geometric-mean rotor with 3-stop arm subtraction (A3) hits the irreducible 2D planar $P_4$ floor ($\mathrm{S/N}\le 0.015$).
+    \item \emph{Protocol~A4 (Ex-Vacuum 3-Cradle Stiffness-Trace \& Seam Re-Mating):} Translating the closed ex-vacuum W cavity along the body triad $\hat{\mathbf{u}}_{\mathrm{tr}}=(\hat{\mathbf{e}}_1+\hat{\mathbf{e}}_2+\hat{\mathbf{e}}_3)/\sqrt{3}$ via $\mathbf{X}_c(t)=3.0\;\mathrm{mm}\cos(\omega_d t)\hat{\mathbf{u}}_{\mathrm{tr}}$ ($\omega_d = 2\pi\times 0.5\;\mathrm{mHz}$) clears the stationary $\varnothing 3.6\;\mathrm{mm}$ UHV neck stalk inside all three $\varnothing 10.0\;\mathrm{mm}$ ports with $0.75\;\mathrm{mm}$ radial margin and modulates $\mathrm{Tr}\,\mathbf{K} = H_{11}+H_{22}+H_{33}$ at $2f=1.0\;\mathrm{mHz}$ on the Grade-3 $R_t=8.0\;\mathrm{mm}$ ($41.28\;\mathrm{g}$) proof sphere. Because switching between Axis~1 (stalk through the split north collar) and Axes~2/3 (stalk through equatorial half-bores) requires parting and re-clamping the W hemispheres around the $\varnothing 42\;\mathrm{mm}$ UHV bulb, we enforce wrung optical-flat mating lands monitored by three differential capacitive seam-gap sensors ($\delta g_{\mathrm{remate}} \le \pm 0.10\;\mu\mathrm{m}$ per orientation). Across 24 random Monte Carlo machining realizations with $10\;\mathrm{ppm}$ encoder drift and independent per-axis ($\pm 0.10\;\mu\mathrm{m}$) equatorial/collar re-mating jitter, $\mathrm{Tr}\,\mathbf{K}$ suppresses the longitudinal Newtonian gradient ($4.48\times 10^{-9}\;\mathrm{s^{-2}}$) by \textbf{$3.80\times 10^4\times$} to a mean of $1.18\times 10^{-13}\;\mathrm{s^{-2}}$ and 95th-percentile floor $\sigma_{N,95}=2.23\times 10^{-13}\;\mathrm{s^{-2}}$ (Fig.~\ref{fig:cavity_mc}(b)), giving $\mathrm{S/N}_{\mathrm{sys}}=39\times$ ($319\times$ canonical) for $J_H^\mu$ at $\lambda=10\;\mathrm{mm}$.
+\end{itemize}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.96\textwidth]{../figures/fig2_cavity_systematic_budget_and_reach.pdf}
+\caption{\textbf{Systematic Error Budget \& $5\sigma$ Reach ($T_{\mathrm{int}}=10^6\;\mathrm{s}$):} (a) Complete $1\;\mathrm{mHz}$ equivalent stiffness noise waterfall including UHV cell $2f$ jitter ($5.77\times 10^{-21}\;\mathrm{s^{-2}}$) and $\pm 0.10\;\mu\mathrm{m}$ re-mating MC floor ($2.23\times 10^{-13}\;\mathrm{s^{-2}}$) vs.\ $J_H^\mu$ and $J_B^\mu$ signals. (b) $5\sigma$ discovery/falsification reach for the W-core $300\;\mathrm{K}$ prototype ($|\alpha|=2.35\times 10^{-4}$ at $10\;\mathrm{mm}$), $4.2\;\mathrm{K}$ cryogenic upgrade ($|\alpha|=3.46\times 10^{-5}$), and Phase-0 OFHC Cu calibration shell ($5.06\times 10^{-4}$) against published ISL~\cite{Kapner:2006si,Lee:2020zjt} and Wagner et~al.~\cite{Wagner:2012ui} E\"ot-Wash WEP bounds.}
+\label{fig:budget_reach}
+\end{figure*}
+
+\section{Ex-Vacuum Spherical UHV Lollipop Cell, Parasitics \& Discovery Reach}
+
+To eliminate vacuum cycling and sensor disturbance during 3-axis cradle indexing, we seal \emph{only} the proof sphere and monolithic $\mathrm{SiO}_2$ flexure ($f_0=20\;\mathrm{mHz}$, $k_{\mathrm{mech}}=6.52\times 10^{-4}\;\mathrm{N/m}$, $A_{\mathrm{probe}}=1.50\;\mathrm{mm}$) inside a stationary concentric spherical fused-silica/Ti UHV lollipop cell ($R_{\mathrm{cell,in}}=19.5\;\mathrm{mm}$, $R_{\mathrm{cell,out}}=21.0\;\mathrm{mm}$, $t=1.5\;\mathrm{mm}$, inner $500\;\mathrm{nm}$ Au Faraday film, $\varnothing 3.6\;\mathrm{mm}$ vertical neck stalk to a $2\;\mathrm{L/s}$ appendage ion+NEG pump at $P\le 10^{-8}\;\mathrm{Pa}$). This leaves a $4.0\;\mathrm{mm}$ external air gap to the W shell ($1.0\;\mathrm{mm}$ clearance at $X_0=3.0\;\mathrm{mm}$). In 3D Gauss--Legendre quadrature, the cell achieves a Zoelly spherical buckling pressure of $462.9\;\mathrm{MPa}$ (\textbf{$4,569\times$ safety factor} over $1\;\mathrm{atm}$). Even with $\pm 25\;\mu\mathrm{m}$ wall-thickness errors, its static DC gradient ($1.31\times 10^{-9}\;\mathrm{s^{-2}}$) is $8.3\times 10^{-8}\omega_0^2$, its 3D trace vanishes identically, and $10\;\mathrm{nm}$ parasitic $2f$ table jitter leaks only \textbf{$5.77\times 10^{-21}\;\mathrm{s^{-2}}$}; by linear Helmholtz superposition, the stationary cell causes zero Yukawa screening. Combined with $300\;\mathrm{K}$ $\mathrm{SiO}_2$ Brownian noise ($\sigma_{K,\mathrm{th}}=1.64\times 10^{-12}\;\mathrm{s^{-2}}$; $9.70\times 10^{-14}\;\mathrm{s^{-2}}$ at $4.2\;\mathrm{K}$), seismic ($1.2\times 10^{-15}\;\mathrm{s^{-2}}$), Knudsen ($5.4\times 10^{-16}\;\mathrm{s^{-2}}$), magnetic ($1.4\times 10^{-18}\;\mathrm{s^{-2}}$), and $2f$ patch drift ($2.8\times 10^{-20}\;\mathrm{s^{-2}}$), the $5\sigma$ reach at $10\;\mathrm{mm}$ is \textbf{$|\alpha|=2.35\times 10^{-4}$} ($5.3\sigma$ at ISL bound) at $300\;\mathrm{K}$ and \textbf{$|\alpha|=3.46\times 10^{-5}$} at $4.2\;\mathrm{K}$ (Fig.~\ref{fig:budget_reach}).
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{../figures/fig3_cavity_cad_blueprint.pdf}
+\caption{\textbf{Ex-Vacuum Cradle Engineering Cross-Section (\texttt{MON-08A}):} Sealed concentric spherical $\mathrm{SiO}_2$/Au UHV lollipop cell ($R=19.5\text{--}21.0\;\mathrm{mm}$, $\varnothing 3.6\;\mathrm{mm}$ stalk, $2\;\mathrm{L/s}$ ion+NEG pump) housing the Grade-3 $R_t=8.0\;\mathrm{mm}$ proof sphere inside the ex-vacuum 3-port + split-collar $99.95\%$ pure HIPped W hemispheres ($R=25\text{--}65\;\mathrm{mm}$) and $152\;\mathrm{mm}$ Invar-36 cradle.}
+\label{fig:cad_blueprint}
+\end{figure*}
+
+\section{CAD-Ready Dimensions, Commercial BOM \& Phase-0 Copper Option}
+
+Figure~\ref{fig:cad_blueprint} and Table~\ref{tab:cavity_bom} specify the realistic commercial hardware build (\$49,050 W-core $300\;\mathrm{K}$ build; +\$18,500 for $4.2\;\mathrm{K}$). Specialty CNC grinding and precision lapping of the $99.95\%$ pure HIPped non-magnetic W hemispheres ($\pm 2\;\mu\mathrm{m}$, split north-pole collar, 3 orthogonal $\varnothing 10.0\;\mathrm{mm}$ ports; ferromagnetic $\mathrm{W\text{-}Ni\text{-}Fe}$ strictly prohibited) is priced realistically at \$28,000 (\$24k--\$32k market range), while the compact spherical UHV lollipop cell + ex-vacuum linear stage save \$5,700 over full-shell UHV bell jars, and \$600 adds 3-channel capacitive seam metrology ($\pm 0.10\;\mu\mathrm{m}$ re-mating). A \textbf{\$3,200 Phase-0 single-point diamond-turned OFHC Copper ($\rho_{\mathrm{Cu}}=8,960\;\mathrm{kg/m^3}$) calibration shell option} enables full 3-cradle null commissioning ($9.61\;\mathrm{kg}$, $300\;\mathrm{K}$ reach $5.06\times 10^{-4}$ at $10\;\mathrm{mm}$) for \$24,250 before ordering the W core.
+
+\begin{table}[t]
+\caption{Realistic Commercial Hardware BOM for \texttt{MON-08A}.}
+\label{tab:cavity_bom}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{llc}
+\toprule
+Item & Subsystem Description & Cost [USD] \\
+\midrule
+A-01 & 2$\times$ CNC-ground/lapped 99.95\% HIPped W hemispheres + collar & 28,000 \\
+A-02 & Grade-3 $\varnothing 16.000\;\mathrm{mm}$ non-magnetic W/Au-Pt proof sphere ($\pm 0.5\,\mu\mathrm{m}$) & 650 \\
+A-03 & 2$\times$ Laser-machined monolithic $\mathrm{SiO}_2$ flexure stages (in UHV) & 2,800 \\
+A-04 & Ex-vacuum Invar-36 cradle + optical flats + 3$\times$ cap.\ sensors & 3,500 \\
+A-05 & Ex-vacuum counterbalanced linear stage ($6\;\mathrm{mm}$, $10\;\mathrm{nm}$ encoder) & 2,600 \\
+A-06 & Concentric spherical $\mathrm{SiO}_2$/Au UHV lollipop cell + $2\;\mathrm{L/s}$ ion+NEG & 3,400 \\
+A-07 & Homodyne quadrature laser interferometer ($0.2\;\mathrm{pm}/\sqrt{\mathrm{Hz}}$) & 5,200 \\
+A-08 & Compact dual Mu-Metal shield + 3-stage Al6061 thermal PID & 2,900 \\
+\midrule
+\textbf{Total} & \textbf{W-Core 300 K Build (4.2 K Upgrade: +\$18,500)} & \textbf{49,050} \\
+\textit{A-00} & \textit{Optional Phase-0 OFHC Cu Calibration Shell (Total: \$24,250)} & \textit{3,200} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\paragraph*{Data Availability.}
+All 3D FEM solvers, JSON artifacts, CAD/BOM specifications, and figures are maintained by \textbf{ofraMesseJ} (correspondence: \href{https://oframessej.com/#contact}{oframessej.com/\#contact}).
+
+\bibliographystyle{apsrev4-2}
+\bibliography{references}
+
+\end{document}

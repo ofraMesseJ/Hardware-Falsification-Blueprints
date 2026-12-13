@@ -1,0 +1,132 @@
+{
+  "cad_specifications": {
+    "cavity_hemispheres": {
+      "quantity": 2,
+      "material": "99.95% Pure HIPped Sintered Tungsten (ASTM B777-free, NO W-Ni-Fe)",
+      "architecture": "Ex-vacuum 3-port + split north-pole collar assembly around sealed UHV cell",
+      "R_in_mm": 25.0,
+      "R_out_mm": 65.0,
+      "radial_sphericity_tol_um": 2.0,
+      "concentricity_tol_um": 2.0,
+      "equatorial_mating_flatness_um": 1.5,
+      "static_seam_gap_max_um": 20.0,
+      "split_collar_seam_max_um": 15.0,
+      "remate_repeatability_spec_um": 0.1,
+      "remate_metrology": "Wrung optical-flat mating lands + 3 differential capacitive seam-gap sensors (delta_g_remate <= +-0.10 um per cradle re-clamp)",
+      "orthogonal_clearance_ports": "3x phi 10.00 mm (+x, +y, +z) clearing phi 3.6 mm UHV stalk + X0=3.0 mm triad stroke",
+      "density_homogeneity_spec": "delta_rho / rho <= 1e-4 (ultrasonic + Archimedes verified)",
+      "surface_finish_Ra_um": 0.2,
+      "mass_total_kg": 20.64
+    },
+    "uhv_lollipop_cell": {
+      "geometry": "Stationary concentric spherical fused-silica (SiO2) / Ti-6Al-4V UHV cell + 500 nm inner Au Faraday film",
+      "R_cell_in_mm": 19.5,
+      "R_cell_out_mm": 21.0,
+      "wall_thickness_mm": 1.5,
+      "zoelly_buckling_safety_factor": 4569,
+      "neck_stalk_OD_mm": 3.6,
+      "external_air_gap_to_W_mm": 4.0,
+      "vacuum_pressure_Pa": 1e-08,
+      "pumping": "2 L/s appendage ion + NEG getter pump at top of neck stalk (UHV never broken during 3-cradle re-indexing)",
+      "patch_potential_max_mV_rms": 5.0
+    },
+    "kinematic_3axis_cradle": {
+      "geometry": "Ex-vacuum Precision-ground Invar-36 Cubic Indexing Frame",
+      "outer_envelope_mm": [
+        152.0,
+        152.0,
+        152.0
+      ],
+      "mounting_pads": "3-axis orthogonal Maxwell kinematic vee-grooves + 6 mm Si3N4 balls",
+      "angular_orthogonality_arcsec": 2.0,
+      "repeatability_um": 0.5,
+      "translation_stage": "Ex-vacuum counterbalanced linear stage + 10 nm optical encoder (X0 = 3.000 mm along (1,1,1)/sqrt(3), 2f = 1.0 mHz)"
+    },
+    "proof_sphere_and_flexure": {
+      "proof_sphere_material": "Grade-3 Pure W or 90Au-10Pt Non-Magnetic Sphere (sealed inside UHV cell)",
+      "R_test_mm": 8.0,
+      "sphericity_tol_um": 0.5,
+      "proof_mass_g": 41.28,
+      "suspension": "Counterbalanced Monolithic SiO2 Torsion-Flexure (f0 = 0.020 Hz, Q_300K >= 5e5, Q_4K >= 2e6)",
+      "readout": "Dual-channel homodyne quadrature laser interferometer (0.2 pm/rtHz at 1 mHz) + electrostatic dither (A_probe = 1.50 mm)"
+    },
+    "compact_magnetic_thermal_enclosure": {
+      "magnetic_shield": "Compact tabletop dual-layer 1.5 mm Mu-Metal cylinder (B_dc < 5 nT, dB_2f < 10 pT)",
+      "thermal_shield": "3-stage nested Al6061 radiation shield, dT_2f <= 10 uK"
+    }
+  },
+  "bill_of_materials": [
+    {
+      "item": "A-01",
+      "subsystem": "Source Mass",
+      "description": "2x CNC-ground & precision-lapped 99.95% pure HIPped W hemispheres + split north collar (Rin=25mm, Rout=65mm, +-2um, 3x phi 10mm ports)",
+      "qty": 2,
+      "unit_usd": 14000,
+      "total_usd": 28000
+    },
+    {
+      "item": "A-02",
+      "subsystem": "Test Mass",
+      "description": "Grade-3 16.000 mm diameter non-magnetic W/Au-Pt proof sphere (+-0.5um)",
+      "qty": 1,
+      "unit_usd": 650,
+      "total_usd": 650
+    },
+    {
+      "item": "A-03",
+      "subsystem": "Oscillator",
+      "description": "Laser-machined monolithic fused-silica (SiO2) dual-flexure stage + Au mirror (sealed in UHV)",
+      "qty": 2,
+      "unit_usd": 1400,
+      "total_usd": 2800
+    },
+    {
+      "item": "A-04",
+      "subsystem": "Indexing",
+      "description": "Ex-vacuum Invar-36 3-axis cradle + wrung optical-flat lands + 3x capacitive seam sensors (+-0.10 um)",
+      "qty": 1,
+      "unit_usd": 3500,
+      "total_usd": 3500
+    },
+    {
+      "item": "A-05",
+      "subsystem": "Modulator",
+      "description": "Ex-vacuum counterbalanced linear translation stage (6 mm stroke, 10 nm optical encoder)",
+      "qty": 1,
+      "unit_usd": 2600,
+      "total_usd": 2600
+    },
+    {
+      "item": "A-06",
+      "subsystem": "UHV Cell",
+      "description": "Concentric spherical fused-silica/Ti UHV lollipop cell (R=19.5-21.0mm, inner Au film, 2 L/s ion+NEG pump, 10^-8 Pa) + UV LED",
+      "qty": 1,
+      "unit_usd": 3400,
+      "total_usd": 3400
+    },
+    {
+      "item": "A-07",
+      "subsystem": "Readout",
+      "description": "Homodyne quadrature laser interferometer + UHV optical window",
+      "qty": 1,
+      "unit_usd": 5200,
+      "total_usd": 5200
+    },
+    {
+      "item": "A-08",
+      "subsystem": "Env Control",
+      "description": "Compact tabletop dual Mu-Metal shield + 3-stage nested Al6061 thermal PID enclosure",
+      "qty": 1,
+      "unit_usd": 2900,
+      "total_usd": 2900
+    }
+  ],
+  "total_benchtop_300K_bom_usd": 49050,
+  "cryo_4K_upgrade_delta_usd": 18500,
+  "phase0_calibration_option": {
+    "item": "A-00",
+    "description": "Single-point diamond-turned OFHC Copper (99.99% Cu) split-hemisphere calibration shell (+-2 um, 9.61 kg)",
+    "unit_usd": 3200,
+    "phase0_commissioning_total_usd": 24250
+  }
+}

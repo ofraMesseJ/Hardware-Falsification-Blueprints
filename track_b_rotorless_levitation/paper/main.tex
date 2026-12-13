@@ -1,0 +1,160 @@
+\documentclass[twocolumn,aps,prd,superscriptaddress,nofootinbib,floatfix]{revtex4-2}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{color}
+\definecolor{ofraBronze}{RGB}{169,107,8}
+\usepackage{hyperref}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=ofraBronze,
+    citecolor=ofraBronze,
+    urlcolor=ofraBronze,
+    pdftitle={Closing the MIT 2.6 Pa/stage EAD Gap and 3D Finite-Plate Bessel-Halbach Levitation: Benchtop Hardware Blueprints},
+    pdfsubject={ofraMesseJ Technical Monograph MON-08B},
+    pdfauthor={ofraMesseJ (https://oframessej.com)}
+}
+
+\begin{document}
+
+\title{Closing the MIT $2.6\;\mathrm{Pa/stage}$ Electroaerodynamic Gap and $3\mathrm{D}$ Finite-Plate Bessel--Halbach Stability: Benchtop Hardware Blueprints}
+
+\author{ofraMesseJ}
+\email{research@oframessej.com}
+\homepage{https://oframessej.com}
+\affiliation{ofraMesseJ --- Foundational Models for Physical Reality (FMPR) \& Neuro-Symbolic Physics Division, \href{https://oframessej.com}{\texttt{https://oframessej.com}}}
+\date{December 13, 2026 --- ofraMesseJ Technical Monograph MON-08B --- DOI: \href{https://doi.org/10.5281/zenodo.25166878}{10.5281/zenodo.25166878}}
+
+\begin{abstract}
+In \textit{ofraMesseJ Technical Monograph MON-07}~\cite{ofraMesseJ:2026mon07}, 1D space-charge modeling identified two momentum-conserving macroscopic levitation regimes: (i) infrastructure-coupled dual-chirality Bessel--Halbach magnetodynamic levitation, and (ii) rotorless aerosol-assisted electroaerodynamic (EAD) propulsion using charge-inverting $20\;\mathrm{nm}$ nanoclusters ($\mu_d \approx 1.61\times 10^{-7}\;\mathrm{m^2/Vs}$). Here we replace 1D idealizations with 2D/3D coupled multi-physics solvers and produce complete benchtop hardware blueprints, bills of materials (BOMs), and falsification gates for \textbf{Prototype~B1} ($0.25\;\mathrm{m}$ Bessel--Halbach rig) and \textbf{Prototype~B2} ($20\times 20\;\mathrm{cm}$ 5-stage nanocluster EAD cell). First, our coupled 2D stretched-mesh variable-permittivity Poisson, conservative finite-volume upwind drift, Kaptzov--Peek corona, Raizer--Townsend streamer, and 200-streamline exponential-Euler Lagrangian droplet-impaction solver around wire-to-NACA-0012 geometry ($L=12\;\mathrm{mm}$, $c=15\;\mathrm{mm}$, $r_{\mathrm{LE}}=237.9\;\mu\mathrm{m}$, $s_b=13\;\mathrm{mm}$) reproduces MIT's $\sim 2.6\;\mathrm{Pa/stage}$ molecular-ion benchmark ($2.12\;\mathrm{Pa/stage}$ net at $12\;\mathrm{kV}$) and proves that \emph{bare-metal} NACA-0012 nanocluster stages are capped at \textbf{$5.38\;\mathrm{Pa/stage}$ net} ($V_0=12.5\;\mathrm{kV}$) by cathode back-corona ($K_{\mathrm{coll}}\ge 4.62$). Using a \textbf{15.0 mm-chord split collector} with an actively HV-divider-tapped ($+9.60\;\mathrm{kV}$) leading-edge guard cap ($\xi\in[0,0.12]$), a $10.80\;\mathrm{mm}$ grooved virgin PTFE isolation body ($\varepsilon_r=2.1$, $\xi\in(0.12,0.84)$) housing a hermetically encapsulated grading + $+15\;\mathrm{K}$ PTC heater spine ($1,350\;\mathrm{W}$ rated over $902\;\mathrm{W}$ forced convection + $103\;\mathrm{W}$ vaporization), and a $0\;\mathrm{V}$ aft Al trailing wedge eliminates PTFE surface flashover ($E_{\mathrm{rib,avg}}=0.89\;\mathrm{MV/m}$, $E_{\mathrm{rib,pk}}=2.78\;\mathrm{MV/m}<3.0\;\mathrm{MV/m}$, $K_{\mathrm{rib}}=0.000\ll 1.0$) and delivers \textbf{$17.38\;\mathrm{Pa/stage}$ net} at $20\;\mathrm{kV}$ ($K_{\mathrm{coll}}=4.40<4.62$, $83.7\%$ 5-stage transmission). We also falsify raw $2.4\;\mathrm{MHz}$ ultrasonic nebulization via Lang's capillary-wave law ($d_{\mathrm{Lang}}=2.32\;\mu\mathrm{m}$, $St=0.0311$, $56\times$ excess water loading) in favor of heated vapor-quench $20\;\mathrm{nm}$ generation ($0.24\;\mathrm{g/s}$, $St=3.74\times 10^{-5}$) + inline DMA/Faraday verification. Second, our 3D FFT--Biot--Savart finite-plate solver quantifies finite-width edge loss ($+1.6\%$ at $W_p=0.40\;\mathrm{m}$), 60-second plate Joule droop ($+91.8\;\mathrm{K}$ on $6\;\mathrm{mm}$ Al6061), coreless G10 Litz stator $I^2R$ heating ($1,094\;\mathrm{W}$ at $293\;\mathrm{K}$, $+3.5\;\mathrm{K}$ in a $5\;\mathrm{s}$ / $750$-cycle burst, or $140\;\mathrm{W}$ / $0.70\;\mathrm{g/s}$ boil-off in a $77\;\mathrm{K}$ $\mathrm{LN}_2$ cryobath), and 6-DOF rim centering ($F_x=-0.46\;\mathrm{N}$).
+\end{abstract}
+
+\maketitle
+
+\section{Introduction \& Scope Separation}
+
+Macroscopic rotorless levitation within standard electromagnetism and fluid mechanics splits cleanly into two non-gravitational engineering problems isolated in \texttt{MON-07}~\cite{ofraMesseJ:2026mon07}: \emph{infrastructure-coupled magnetodynamic levitation} over conductive road sheets, and \emph{rotorless atmospheric/aerosol-assisted electroaerodynamic (EAD) propulsion}. Before committing to full-scale prototypes, two critical 1D idealizations must be stress-tested in 2D/3D:
+\begin{enumerate}
+    \item \emph{Closing the MIT $2.6\;\mathrm{Pa/stage}$ EAD Gap:} Real wire-to-NACA-0012 EAD thrusters~\cite{Xu:2018ead} achieve $\sim 2.6\text{--}5\;\mathrm{Pa/stage}$ rather than 1D Maxwell stress ceilings. We must determine whether 2D electric-field concentration at the sharp NACA-0012 leading edge ($r_{\mathrm{LE}} \approx 0.01586\,c = 237.9\;\mu\mathrm{m}$ for $c=15\;\mathrm{mm}$, or $79.3\;\mu\mathrm{m}$ at $c=5\;\mathrm{mm}$) also caps $20\;\mathrm{nm}$ nanoclusters near $2.6\;\mathrm{Pa/stage}$, or whether a split-electrode collector nose permits $\ge 12\text{--}15\;\mathrm{Pa/stage}$ without streamer runaway, PTFE surface flashover, or excessive droplet plate-out.
+    \item \emph{3D Finite-Width, Thermal \& 6-DOF Halbach Stability:} We must quantify finite-plate edge return losses, 60-second Joule heating conductivity droop, and 6-DOF heave/pitch/lateral stability for a $0.25\;\mathrm{m}$ Dual-Chirality Bessel--Halbach rig over $2\text{--}6\;\mathrm{mm}$ Al6061-T6.
+\end{enumerate}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.96\textwidth]{../figures/fig1_ead_2d_naca_streamer_gap.pdf}
+\caption{\textbf{2D Wire-to-NACA-0012 EAD Multi-Physics Verification ($c=15\;\mathrm{mm}$, $s_b=13\;\mathrm{mm}$):} (a) Stretched-mesh 2D $|E(x,y)|$ at $V_0=20\;\mathrm{kV}$ comparing a bare-metal NACA-0012 collector ($E_{\mathrm{nose}}=12.6\;\mathrm{MV/m}$ top) against the active $+9.60\;\mathrm{kV}$ guard-cap + $10.80\;\mathrm{mm}$ PTFE-body split collector ($E_{\mathrm{rib,pk}}=2.78\;\mathrm{MV/m}$, $K_{\mathrm{rib}}=0.00$ bottom) with $20\;\mathrm{nm}$ Lagrangian droplet trajectories. (b) Net stage pressure $\Delta p_{\mathrm{net}}(V_0)$ showing MIT molecular ions ($2.12\;\mathrm{Pa/stage}$ at $12\;\mathrm{kV}$), bare-metal nanoclusters capped at $5.38\;\mathrm{Pa/stage}$ by cathode back-corona ($12.5\;\mathrm{kV}$), and active split-collector nanoclusters reaching $17.38\;\mathrm{Pa/stage}$ at $20\;\mathrm{kV}$. (c) Stagnation $K_{\mathrm{coll}}(V_0)$ and PTFE boundary-layer $K_{\mathrm{rib}}(V_0) \equiv 0$ vs.\ back-corona ($K=4.62$) and streamer breakdown ($K=18.4$).}
+\label{fig:ead2d}
+\end{figure*}
+
+\section{2D Coupled Wire-to-NACA-0012 EAD Solver \& Closing the $2.6\;\mathrm{Pa/stage}$ Gap}
+
+\subsection{Stretched-Mesh Poisson, FVM Drift \& Townsend Inception}
+We model one periodic half-channel ($x\in[-2.5,30.0]\;\mathrm{mm}$, $y\in[0,H_y=6.5]\;\mathrm{mm}$, collector pitch $s_b=13.0\;\mathrm{mm}$) containing a $r_w=25\;\mu\mathrm{m}$ emitter wire at $(0,0)$ and a NACA-0012 collector ($c=15.0\;\mathrm{mm}$, $r_{\mathrm{LE}}=237.9\;\mu\mathrm{m}$) at $x_{\mathrm{LE}}=L_{\mathrm{gap}}=12.0\;\mathrm{mm}$. A piecewise-stretched grid ($499\times 86 = 42,914$ nodes, $\Delta x_{\min}=18.2\;\mu\mathrm{m}$) resolves both $r_w$ and $r_{\mathrm{LE}}$. We couple the 2D variable-permittivity Poisson equation $\nabla\cdot(\varepsilon_r(\mathbf{r})\nabla\phi) = -\rho_c/\varepsilon_0$ (pre-factorized via sparse LU) to conservative 2D finite-volume upwind continuity:
+\begin{equation}
+\nabla\cdot\left[\rho_c\left(\mathbf{u}_{\mathrm{air}} + \mu\,\mathbf{E}\right)\right] = 0,
+\end{equation}
+where $\mathbf{u}_{\mathrm{air}}$ is a divergence-free channel flow field tangent to the NACA-0012 profile. Net stage pressure is $\Delta p_{\mathrm{net}} = \frac{1}{H_y}\iint \rho_c E_x\,dx\,dy - \Delta p_{\mathrm{drag}}$, where $\Delta p_{\mathrm{drag}}$ is the Blasius--Hoerner NACA-0012 viscous drag ($0.83\;\mathrm{Pa}$ at $5\;\mathrm{m/s}$; $5.76\;\mathrm{Pa}$ at $18.26\;\mathrm{m/s}$). Coarse-vs-fine mesh refinement ($42,914$ vs.\ $77,679$ nodes at $20\;\mathrm{kV}$) shifts $\Delta p_{\mathrm{gross}}$ by $0.44\%$ and $E_{\mathrm{nose}}$ by $3.20\%$.
+
+To detect both stagnation back-corona and PTFE surface flashover, we integrate Raizer--Morrow--Lowke's $\alpha_{\mathrm{eff}}(E) = 8.8\times 10^5 e^{-2.56\times 10^7/E} - 174.5\;\mathrm{m^{-1}}$ both along the stagnation line ($K_{\mathrm{coll}}$) and along the airfoil/PTFE air boundary layer ($K_{\mathrm{rib}} = \int_{\xi_1}^{\xi_2}\max(0,\alpha_{\mathrm{eff}}(E_{\mathrm{surf}}))\,ds$):
+\begin{equation}
+K_{\mathrm{coll}} = \int_{x_{\mathrm{LE}}-5\;\mathrm{mm}}^{x_{\mathrm{LE}}} \max\!\left(0,\,\alpha_{\mathrm{eff}}(E)\right) dx.
+\end{equation}
+Secondary electron emission at a bare metal cathode triggers negative back-corona once $K_{\mathrm{coll}} \ge \ln(1+1/\gamma_{\mathrm{se}}) \approx 4.62$ ($\gamma_{\mathrm{se}}\approx 10^{-2}$), flooding the gap with fast opposite-polarity molecular ions that neutralize nanoclusters; full Raether--Meek streamer breakdown occurs at $K_{\mathrm{coll}} \ge 18.4$~\cite{Raizer:1991}.
+
+\subsection{Bare-Metal Falsification vs.\ Active Heated Split-Collector Nose}
+Table~\ref{tab:ead_compare} and Fig.~\ref{fig:ead2d} summarize three regimes:
+\begin{enumerate}
+    \item \emph{MIT Bare-Metal Molecular-Ion Benchmark ($\mu_i=2.0\times 10^{-4}\;\mathrm{m^2/Vs}$, $u_{\mathrm{in}}=5.0\;\mathrm{m/s}$):} Using self-consistent Kaptzov--Peek emission ($E_{\mathrm{wire}} = E_{\mathrm{Peek}} = 22.20\;\mathrm{MV/m}$)~\cite{Peek:1929,Kaptzov:1947}, the 2D solver reproduces MIT's $\sim 2.6\;\mathrm{Pa/stage}$ scale: $\Delta p_{\mathrm{net}} = 2.12\;\mathrm{Pa/stage}$ at $12\;\mathrm{kV}$ and $4.26\;\mathrm{Pa/stage}$ at $16\;\mathrm{kV}$.
+    \item \emph{Bare-Metal NACA-0012 + $20\;\mathrm{nm}$ Nanoclusters ($\mu_d=1.612\times 10^{-7}\;\mathrm{m^2/Vs}$, $u_{\mathrm{in}}=18.26\;\mathrm{m/s}$):} At $12.5\;\mathrm{kV}$, $E_{\mathrm{nose}}=9.14\;\mathrm{MV/m}$ ($K_{\mathrm{coll}}=4.02 < 4.62$) yields only $\Delta p_{\mathrm{net}} = \mathbf{5.38\;\mathrm{Pa/stage}}$. Raising $V_0$ to $14.0\;\mathrm{kV}$ pushes $K_{\mathrm{coll}}$ to $5.87 > 4.62$, triggering cathode back-corona. Thus, \emph{unmodified bare-metal NACA-0012 collectors falsify high-pressure nanocluster operation}, remaining capped well below the $12\text{--}15\;\mathrm{Pa/stage}$ target.
+    \item \emph{Flashover-Free $15\;\mathrm{mm}$ Split Collector ($\xi\in[0,0.12]$ Cap + $10.80\;\mathrm{mm}$ PTFE Body) \& PTC Energy Balance:} Putting $+11\;\mathrm{kV}$ across a $1.30\;\mathrm{mm}$ rib ($c=5\;\mathrm{mm}$) would cause immediate air flashover ($E_{\mathrm{rib,pk}}=10.94\;\mathrm{MV/m}$). Scaling the chord to $c=15.0\;\mathrm{mm}$ ($r_{\mathrm{LE}}=237.9\;\mu\mathrm{m}$) with a $1.80\;\mathrm{mm}$ conductive guard cap ($\xi\in[0,0.12]$, biased at $+9.60\;\mathrm{kV}$ via HV divider), a \textbf{$10.80\;\mathrm{mm}$ grooved virgin PTFE body} ($\varepsilon_r=2.1$, $\xi\in(0.12,0.84)$) encapsulating an internal grading + $+15\;\mathrm{K}$ PTC heater spine, and a $0\;\mathrm{V}$ aft Al wedge cuts $E_{\mathrm{rib,avg}}$ to \textbf{$0.89\;\mathrm{MV/m}$} and $E_{\mathrm{rib,pk}}$ to \textbf{$2.78\;\mathrm{MV/m} < 3.0\;\mathrm{MV/m}$} (\textbf{$K_{\mathrm{rib}}=0.000 \ll 1.0$}) at $V_0=20\;\mathrm{kV}$ ($K_{\mathrm{coll}}=4.40 < 4.62$), delivering \textbf{$\Delta p_{\mathrm{net}} = 17.38\;\mathrm{Pa/stage}$} ($\Delta p_{\mathrm{gross}}=23.13\;\mathrm{Pa/stage}$, $83.7\%$ 5-stage transmission). Across the $75$ collectors ($A_{\mathrm{heat}}=0.391\;\mathrm{m^2}$, $\overline{\mathrm{Nu}}_c=80.7$, $h_{\mathrm{conv}}=153.7\;\mathrm{W/m^2K}$), $+15\;\mathrm{K}$ forced convection requires $P_{\mathrm{conv}}=902.0\;\mathrm{W}$ plus $P_{\mathrm{evap}}=103.4\;\mathrm{W}$ sensible/latent droplet vaporization ($1,005.4\;\mathrm{W}$ total); we therefore size internal $30\;\mathrm{kV}$-isolated PTC cartridges at \textbf{$1,350\;\mathrm{W}$ ($75\times 18\;\mathrm{W}$)}.
+\end{enumerate}
+
+\subsection{Lang $2.4\;\mathrm{MHz}$ Ultrasonic Falsification vs.\ $20\;\mathrm{nm}$ Vapor-Quench}
+Applying Lang's capillary-wave law~\cite{Lang:1962} $d_{\mathrm{Lang}} = 0.34\,[8\pi\gamma_{\mathrm{w}}/(\rho_{\mathrm{w}} f^2)]^{1/3}$ to a raw $2.4\;\mathrm{MHz}$ ultrasonic nebulizer gives $d_{\mathrm{Lang}}=2.32\;\mu\mathrm{m}$ ($2.80\;\mu\mathrm{m}$ coalesced MMD), yielding $St = 0.0311$ ($831\times$ above $20\;\mathrm{nm}$ $St=3.74\times 10^{-5}$) and requiring $13.69\;\mathrm{g/s}$ of water ($56\times$ above $20\;\mathrm{nm}$) under Pauthenier charging ($q/m\le 0.085\;\mathrm{C/kg}$). We therefore replace ultrasonic misting with a \textbf{heated evaporation--condensation vapor-quench $20\;\mathrm{nm}$ generator} (or Taylor-cone electrospray array, $0.24\;\mathrm{g/s}$, $q/m=4.78\;\mathrm{C/kg}$) verified inline by a TSI SMPS/DMA and Faraday-cup electrometer. Exponential-Euler tracking of 200 streamlines at $20\;\mathrm{kV}$ yields \textbf{$3.50\%$ impaction per stage} (\textbf{$83.7\%$ 5-stage transmission}).
+
+\begin{table}[t]
+\caption{2D Wire-to-NACA-0012 Stage Performance ($L=12\;\mathrm{mm}$, $c=15\;\mathrm{mm}$, $s_b=13\;\mathrm{mm}$).}
+\label{tab:ead_compare}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lcccccc}
+\toprule
+Collector / Carrier & $V_0$ [kV] & $\Delta p_{\mathrm{net}}$ [Pa] & $E_{\mathrm{rib,pk}}$ [MV/m] & $K_{\mathrm{coll}}$ & $K_{\mathrm{rib}}$ & Status \\
+\midrule
+Bare Metal + Mol.\ Ion & 12.0 & 2.12 & -- & 0.65 & -- & MIT Benchmark \\
+Bare Metal + 20 nm & 12.5 & \textbf{5.38} & -- & 4.02 & -- & Max Safe (Cap) \\
+Bare Metal + 20 nm & 14.0 & 7.71 & -- & \textbf{5.87} & -- & Back-Corona Fail \\
+Split (+9.12 kV) + 20 nm & 19.0 & 15.35 & 2.65 & 3.67 & 0.000 & Safe ($>15$ Pa) \\
+\textbf{Split (+9.60 kV) + 20 nm} & \textbf{20.0} & \textbf{17.38} & \textbf{2.78} & \textbf{4.40} & \textbf{0.000} & \textbf{Pass (83.7\% trans.)} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.86\textwidth]{../figures/fig2_halbach_3d_finite_plate_stability.pdf}
+\caption{\textbf{3D Finite-Plate Dual-Chirality Bessel--Halbach Solver ($D_c=0.25\;\mathrm{m}$, $B_{\mathrm{peak}}=0.14\;\mathrm{T}$, $150\;\mathrm{Hz}$):} (a) Induced sheet eddy-current density $|\mathbf{K}_s(x,y)|$ on a $W_p=0.40\;\mathrm{m}$ Al6061-T6 plate. (b) Finite-edge specific power penalty vs.\ $W_p/D_c$ converging to the infinite-sheet invariant $2/(\mu_0\sigma d_s)=15.92\;\mathrm{W/N}$ ($+1.6\%$ at $W_p=0.40\;\mathrm{m}$). (c) 6-DOF lateral force $F_x(\Delta x)$ on a $W_p=0.36\;\mathrm{m}$ plate: flat edges cause anti-centering spill ($+4.34\;\mathrm{N}$), whereas a $25\;\mathrm{mm}$ $45^\circ$ upturned rim restores centering ($-0.46\;\mathrm{N}$).}
+\label{fig:halbach3d}
+\end{figure*}
+
+\begin{table}[t]
+\caption{Itemized Benchtop Hardware BOM for Prototypes~B1 and B2.}
+\label{tab:b1b2_bom}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{llc}
+\toprule
+Item & Subsystem Description & Cost [USD] \\
+\midrule
+B1-01 & 0.25 m G10 stator + 1800-strand Litz windings ($\pm m=2$) & 2,400 \\
+B1-02 & 2$\times$ 3-phase SiC MOSFET inverters + DC link & 1,900 \\
+B1-03 & 400$\times$400 mm Al6061-T6 plates (2, 4, 6 mm + 45$^\circ$ rim) & 680 \\
+B1-04 & 6-axis load cell + laser gap + IR/thermocouples & 4,200 \\
+B1-05 & Open-cell G10/PTFE $77\;\mathrm{K}$ $\mathrm{LN}_2$ cryobath option & 450 \\
+\midrule
+B2-01 & 200$\times$200 mm PTFE-lined 5-stage wind-tunnel duct & 1,150 \\
+B2-02 & 75$\times$ Split 15 mm NACA-0012 ($+9.6\;\mathrm{kV}$ cap, PTFE, $1.35\;\mathrm{kW}$ PTC) & 2,850 \\
+B2-03 & 2$\times$ $\pm 30\;\mathrm{kV}$ HV supplies + 10 M$\Omega$ ballast network & 3,400 \\
+B2-04 & Vapor-quench 20 nm generator / electrospray + blower + $\mathrm{O}_3$ & 1,850 \\
+B2-05 & 16-ch micromanometer + inline DMA/Faraday cup + Pitot rake & 2,800 \\
+\midrule
+\textbf{Total} & \textbf{Prototype B1 (\$9,630) + Prototype B2 (\$12,050)} & \textbf{21,680} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\section{3D Finite-Width Bessel--Halbach Modeling (Prototype B1)}
+
+For Prototype~B1 ($D_c=0.25\;\mathrm{m}$ dual-chirality $\pm m=2$ stator at $h_0=10\;\mathrm{mm}$, $150\;\mathrm{Hz}$ over Al6061-T6 with $\sigma_{20^\circ\mathrm{C}}=2.50\times 10^7\;\mathrm{S/m}$, $\alpha_T=0.0039\;\mathrm{K^{-1}}$), we solve the coupled 3D Biot--Savart thin-sheet equation $-\frac{1}{\sigma d_s}\nabla_{\mathrm{Dir}}^2\psi - i\omega\mathcal{B}_z[\psi] = i\omega B_{z,\mathrm{ext}}$ via 2D FFT + GMRES ($\mathrm{rtol}=10^{-8}$) on zero-padded finite square plates $W_p\in[0.26,0.60]\;\mathrm{m}$:
+\begin{itemize}
+    \item \emph{Benchtop Field Rating ($B_{\mathrm{peak}}=0.14\;\mathrm{T}$):} Our transient solver revealed that an uncooled $0.35\;\mathrm{T}$ stator ($12.8\;\mathrm{kW}$ dissipation) would heat a $4\;\mathrm{mm}$ plate by $+998\;\mathrm{K}$ in $60\;\mathrm{s}$. Rating the benchtop rig at $B_{\mathrm{peak}}=0.14\;\mathrm{T}$ yields $F_{\mathrm{lift}}=126.4\;\mathrm{N}$ ($12.9\;\mathrm{kg}$) at $P_{\mathrm{sheet}}=2.04\;\mathrm{kW}$ on $W_p=0.40\;\mathrm{m}$, $d_s=4\;\mathrm{mm}$, with 60-second thermal rise $\Delta T = +91.8\;\mathrm{K}$ on $6\;\mathrm{mm}$ Al6061 ($+35.8\%$ $P/F$ droop) and $+173.5\;\mathrm{K}$ on $4\;\mathrm{mm}$ Al6061.
+    \item \emph{Finite-Edge Penalty \& Yaw Cancellation:} Finite-width current return increases $P_{\mathrm{sheet}}/F_{\mathrm{lift}}$ above $2/(\mu_0\sigma d_s)=15.92\;\mathrm{W/N}$ by $+12.1\%$ at $W_p=0.26\;\mathrm{m}$, dropping to \textbf{$+1.6\%$} ($16.18\;\mathrm{W/N}$) at $W_p=0.40\;\mathrm{m}$ (Fig.~\ref{fig:halbach3d}(b)), while dual-chirality cancels yaw torque to $|\tau_z|<5\times 10^{-16}\;\mathrm{N\cdot m}$.
+    \item \emph{Coreless G10 Litz Stator $I^2R$ Budget ($5\;\mathrm{s}$ Burst \& $77\;\mathrm{K}$ $\mathrm{LN}_2$ Option):} Integrating the Bessel $m=2$ stator current density ($k_{\mathrm{fill}}=0.52$, $t_w=18\;\mathrm{mm}$, $M_{\mathrm{Cu}}=4.12\;\mathrm{kg}$) yields $P_{\mathrm{Cu}}(293\;\mathrm{K}) = \mathbf{1,094\;\mathrm{W}}$ ($dT_{\mathrm{Cu}}/dt = 0.69\;\mathrm{K/s}$). We therefore specify a \textbf{$5.0\;\mathrm{s}$ steady-state burst protocol ($750$ cycles at $150\;\mathrm{Hz}$)} limiting stator heating to $\Delta T_{\mathrm{Cu},5\mathrm{s}}=+3.5\;\mathrm{K}$ ($410\;\mathrm{W}$ and $+1.9\;\mathrm{K}$ with a laminated back-iron yoke), plus an optional \textbf{$77\;\mathrm{K}$ $\mathrm{LN}_2$ cryobath} ($7.84\times$ lower $\rho_{\mathrm{Cu}}$) cutting $P_{\mathrm{Cu}}$ to \textbf{$140\;\mathrm{W}$} ($0.70\;\mathrm{g/s}$ boil-off) for continuous $60\;\mathrm{s}$ plate-droop runs.
+    \item \emph{6-DOF Stability \& Upturned Rim:} Heave and pitch/roll are passively stable ($k_{\mathrm{heave}}=10.36\;\mathrm{kN/m}$, $k_{\mathrm{pitch}}=35.0\;\mathrm{N\cdot m/rad}$), but flat plate edges exhibit lateral flux-spill instability ($F_x=+4.34\;\mathrm{N}$ at $\Delta x=60\;\mathrm{mm}$). Adding a $25\;\mathrm{mm}$ $45^\circ$ upturned Al6061 perimeter rim flips the lateral force to restoring ($F_x=-0.92\;\mathrm{N}$ at $40\;\mathrm{mm}$, $-0.46\;\mathrm{N}$ at $60\;\mathrm{mm}$, Fig.~\ref{fig:halbach3d}(c)).
+\end{itemize}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.86\textwidth]{../figures/fig3_prototypes_b1_b2_blueprints.pdf}
+\caption{\textbf{Benchtop Test-Rig Hardware Blueprints:} Left: Prototype~B1 ($0.25\;\mathrm{m}$ Dual-Chirality Bessel--Halbach stator on 6-axis load cell over $400\times 400\;\mathrm{mm}$ Al6061-T6 with $5\;\mathrm{s}$ burst / $77\;\mathrm{K}$ $\mathrm{LN}_2$ option). Right: Prototype~B2 ($20\times 20\;\mathrm{cm}$ 5-stage $+9.60\;\mathrm{kV}$ guard-cap + $10.80\;\mathrm{mm}$ PTFE-body $15\;\mathrm{mm}$ NACA-0012 vapor-quench $20\;\mathrm{nm}$ EAD cell with $1.35\;\mathrm{kW}$ PTC heaters and inline DMA/Faraday-cup diagnostics).}
+\label{fig:b1b2}
+\end{figure*}
+
+\section{Benchtop Blueprints, Instrumentation, BOM \& Falsification Thresholds}
+
+Figure~\ref{fig:b1b2} and Table~\ref{tab:b1b2_bom} specify the complete hardware build (\$21,680 combined BOM) and sharp pass/fail experimental falsification criteria:
+\begin{enumerate}
+    \item \emph{Prototype~B1 (\$9,630):} $0.25\;\mathrm{m}$ coreless G10 Litz-wire stator, dual 3-phase SiC inverters ($40\text{--}300\;\mathrm{Hz}$), $400\times 400\;\mathrm{mm}$ Al6061 plates ($2,4,6\;\mathrm{mm}$ + rimmed tray), 6-axis load cell, IR thermography, 3-axis Hall array, and optional $\$450$ G10/PTFE $77\;\mathrm{K}$ $\mathrm{LN}_2$ cryobath. \textbf{Falsification Gate:} $P_{\mathrm{sheet}}/F_{\mathrm{lift}}$ within $+5\%$ of $2/(\mu_0\sigma d_s)$ across $60\text{--}250\;\mathrm{Hz}$ (falsified if $>+15\%$), $|\tau_z|<0.5\;\mathrm{N\cdot m}$, $5\;\mathrm{s}$ burst stator/plate thermal slopes within $\pm 10\%$, and $F_x<0$ on the $45^\circ$ rim.
+    \item \emph{Prototype~B2 (\$12,050):} $200\times 200\times 180\;\mathrm{mm}$ PTFE-lined polycarbonate duct ($A=0.04\;\mathrm{m^2}$), 5 stages at $27\;\mathrm{mm}$ pitch ($50\;\mu\mathrm{m}$ wires, 75 wire-EDM split $15\;\mathrm{mm}$ NACA-0012 collectors with $+9.60\;\mathrm{kV}$ guard caps, $10.80\;\mathrm{mm}$ grooved PTFE bodies, and $1.35\;\mathrm{kW}$ HV-isolated $+15\;\mathrm{K}$ PTC heaters), $\pm 30\;\mathrm{kV}$ ballasted supplies, heated vapor-quench $20\;\mathrm{nm}$ generator, 16-ch micromanometer rake, inline DMA + Faraday cup, and $254\;\mathrm{nm}$ $\mathrm{O}_3$ monitor. \textbf{Falsification Gate:} Inline DMA/Faraday $\mu_d\in[1.0,5.0]\times 10^{-7}\;\mathrm{m^2/Vs}$, 5-stage $\Delta p_{\mathrm{net}}\ge 60\;\mathrm{Pa}$ ($\ge 12\;\mathrm{Pa/stage}$, falsified if $<40\;\mathrm{Pa}$), zero PTFE surface flashover ($K_{\mathrm{rib}}<1.0$, $E_{\mathrm{rib,pk}}<3.0\;\mathrm{MV/m}$), and $>75\%$ 5-stage transmission.
+\end{enumerate}
+
+\paragraph*{Data Availability.}
+All 2D/3D solvers, JSON artifacts, CAD/BOM tables, and figures are maintained by \textbf{ofraMesseJ} (correspondence: \href{https://oframessej.com/#contact}{oframessej.com/\#contact}).
+
+\bibliographystyle{apsrev4-2}
+\bibliography{references}
+
+\end{document}

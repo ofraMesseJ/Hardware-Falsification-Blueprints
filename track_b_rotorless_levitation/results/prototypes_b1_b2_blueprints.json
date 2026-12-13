@@ -1,0 +1,123 @@
+{
+  "prototype_B1_halbach": {
+    "name": "Prototype B1: 0.25 m Dual-Chirality Bessel-Halbach Benchtop Rig",
+    "stator_outer_diameter_m": 0.25,
+    "coil_architecture": "Concentric counter-rotating (+m=2, w) + (-m=2, w) Litz-wire Halbach planar stator (G10/FR4 coreless former, B_peak = 0.14 T at h0 = 10 mm)",
+    "drive_electronics": "Dual 3-phase SiC MOSFET inverter (10 kHz PWM, 48-96 V DC bus, f = 40-300 Hz phase-locked)",
+    "reaction_plates": "400 x 400 mm Al6061-T6 plates (d_s = 2.0, 4.0, 6.0 mm) with interchangeable 25 mm 45-deg upturned perimeter rim",
+    "stator_thermal_protocols": {
+      "ambient_293K_5s_burst": "5.0 s steady-state burst (750 cycles at 150 Hz); P_Cu = 1094 W, dT/dt = 0.69 K/s, delta_T_5s = +3.5 K",
+      "cryogenic_77K_LN2_option": "77 K LN2 bath immersion (7.84x lower rho_Cu); P_Cu = 140 W, LN2 boil-off = 0.70 g/s for continuous 60 s runs"
+    },
+    "instrumentation": [
+      "ATI / JR3 6-axis strain-gauge load cell (Fz <= 2000 N, tau_z <= 50 N*m, 1 kHz)",
+      "FLIR A325sc / E8 IR thermography camera + 4x Type-K plate thermocouples + stator RTD",
+      "3-axis Hall probe array (1 mm gap) + Yokogawa WT1800 precision power analyzer",
+      "Laser triangulation gap sensor (10 um resolution)"
+    ],
+    "falsification_thresholds": {
+      "P1_thin_sheet_invariant": "Measured P_sheet / F_lift on Wp=0.40 m Al6061 (2, 4, 6 mm) must stay within <= +5% of 2/(mu0*sigma*d_s) across 60-250 Hz (FALSIFIED if > +15% anomalous loss).",
+      "P2_yaw_cancellation": "Dual-chirality residual |tau_z| must drop >= 100x below single-chirality yaw torque (FALSIFIED if |tau_z| > 0.5 N*m at 500 N lift).",
+      "P3_thermal_droop": "5 s burst stator dT_Cu/dt and 60 s plate d(P/F)/dt must match I^2 R + alpha_T = 0.0039 K^-1 within +-10%.",
+      "P4_rim_stabilization": "25 mm 45-deg upturned rim must flip lateral stiffness from negative (flat plate) to restoring F_lat < 0 at dx = +40 mm."
+    },
+    "bom": [
+      {
+        "item": "B1-01",
+        "description": "0.25 m coreless CNC G10 stator + 1800-strand Litz windings (+m=2 / -m=2)",
+        "qty": 1,
+        "total_usd": 2400
+      },
+      {
+        "item": "B1-02",
+        "description": "Dual 3-phase SiC inverter + isolated gate drivers + DC link",
+        "qty": 2,
+        "total_usd": 1900
+      },
+      {
+        "item": "B1-03",
+        "description": "400x400 mm Al6061-T6 plates (2, 4, 6 mm) + 45-deg rimmed tray",
+        "qty": 4,
+        "total_usd": 680
+      },
+      {
+        "item": "B1-04",
+        "description": "6-axis load cell + DAQ + laser gap sensor + IR/thermocouples",
+        "qty": 1,
+        "total_usd": 4200
+      },
+      {
+        "item": "B1-05",
+        "description": "Open-cell G10/PTFE 77 K LN2 stator cryobath trough option (7.84x lower rho_Cu)",
+        "qty": 1,
+        "total_usd": 450
+      }
+    ],
+    "total_bom_usd": 9630
+  },
+  "prototype_B2_ead": {
+    "name": "Prototype B2: 20 x 20 cm 5-Stage Active Heated Split-Collector Nanocluster EAD Cell",
+    "duct_cross_section_m2": 0.04,
+    "duct_dimensions_mm": [
+      200.0,
+      200.0,
+      180.0
+    ],
+    "stage_geometry": {
+      "N_stages": 5,
+      "stage_pitch_mm": 27.0,
+      "collector_pitch_mm": 13.0,
+      "n_collectors_total": 75,
+      "emitter_wire": "50 um diameter stainless/tungsten wire, 13.0 mm pitch, +/-18-21 kV bipolar",
+      "collector_airfoil": "NACA-0012 (c = 15.0 mm, r_LE = 237.9 um): +9.60 kV HV-divider-tapped conductive guard cap (xi in [0, 0.12]) + 10.80 mm grooved virgin PTFE isolation body (xi in (0.12, 0.84), eps_r=2.1) housing hermetically encapsulated grading + +15 K PTC heater spine (1,350 W rated across 902 W forced convection + ~80 W vaporization, 30 kV ferrite-isolated) + 0 V aft Al trailing wedge",
+      "gap_L_mm": 12.0
+    },
+    "aerosol_seeder": "Heated evaporation-condensation vapor-quench 20 nm nanocluster generator (or Taylor-cone electrospray array, 0.24 g/s water feed, St=3.74e-5), replacing falsified 2.4 MHz ultrasonic nebulizer (Lang d=2.32-2.80 um, St=0.0311 on c=15 mm)",
+    "instrumentation": [
+      "16-port Setra/Sensirion differential micromanometer rake (+/-500 Pa, 0.1 Pa resolution)",
+      "Inline TSI SMPS / DMA + Faraday-cup aerosol electrometer (verifying mu_d in [1.0e-7, 5.0e-7] m^2/Vs)",
+      "1-axis precision strain load cell + Pitot-static velocity rake (18.26 m/s blower baseline)",
+      "254 nm UV-photometric O3 analyzer + 200 MHz HV current probe (streamer pulse counter)"
+    ],
+    "falsification_thresholds": {
+      "P1_mobility_lock": "Inline DMA + Faraday cup must verify charged-nanocluster mobility mu_d in [1.0e-7, 5.0e-7] m^2/Vs (FALSIFIED if mu_d > 5e-6 m^2/Vs due to free-ion slip or Lang micron-droplet flooding).",
+      "P2_break_mit_ceiling": "5-stage active split-collector cell must achieve net Delta_p >= 60 Pa (>= 12.0 Pa/stage) at <= 22 kV without streamer runaway (FALSIFIED if net Delta_p < 40 Pa or 8.0 Pa/stage).",
+      "P3_bare_vs_split_delta": "+9.60 kV guard cap + 10.80 mm grooved virgin PTFE body + 1,350 W (+15 K) PTC heater must delay cathode back-corona onset by >= +7.5 kV (from 12.5 kV to >= 20.0 kV) and achieve >= 3.0x peak net stage pressure (17.38 vs. 5.38 Pa/stage) vs. bare-metal 15 mm NACA-0012 control with zero PTFE surface flashover (K_rib < 1.0).",
+      "P4_transmission": "5-stage downstream Faraday-cup transmission must exceed 75% (impaction <= 5.5%/stage)."
+    },
+    "bom": [
+      {
+        "item": "B2-01",
+        "description": "200x200 mm optically clear polycarbonate + PTFE-lined 5-stage wind tunnel duct",
+        "qty": 1,
+        "total_usd": 1150
+      },
+      {
+        "item": "B2-02",
+        "description": "75x Wire-EDM split 15 mm NACA-0012 collectors (+9.6 kV guard cap, 10.8 mm grooved PTFE body, 1.35 kW HV-isolated PTC heaters)",
+        "qty": 75,
+        "total_usd": 2850
+      },
+      {
+        "item": "B2-03",
+        "description": "Bipolar +/-30 kV, 10 mA Spellman-class HV supplies + 10 MOhm ballast resistors",
+        "qty": 2,
+        "total_usd": 3400
+      },
+      {
+        "item": "B2-04",
+        "description": "Heated vapor-quench 20 nm nanocluster generator / electrospray head + blower + O3 scrubber",
+        "qty": 1,
+        "total_usd": 1850
+      },
+      {
+        "item": "B2-05",
+        "description": "16-ch micromanometer array + inline DMA/Faraday-cup electrometer + Pitot rake",
+        "qty": 1,
+        "total_usd": 2800
+      }
+    ],
+    "total_bom_usd": 12050
+  },
+  "combined_benchtop_bom_usd": 21680
+}

@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+*.aux
+*.log
+*.out
+*.blg
+*.bbl
+*Notes.bib
+track_a_newton_null_cavity/paper/main.pdf
+track_b_rotorless_levitation/paper/main.pdf

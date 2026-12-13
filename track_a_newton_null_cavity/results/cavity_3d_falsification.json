@@ -1,0 +1,237 @@
+{
+  "cavity_params": {
+    "material": "99.95% Pure HIPped Non-Magnetic Tungsten (W)",
+    "rho_W_kg_m3": 19250.0,
+    "chi_W_SI": 6.8e-05,
+    "R_in_mm": 25.0,
+    "R_out_mm": 65.0,
+    "ideal_mass_kg": 20.884260763513755,
+    "machined_mass_kg": 20.643088970195578,
+    "test_sphere_Rt_mm": 8.0,
+    "test_sphere_mass_g": 41.2847163719075
+  },
+  "sympy_theorems": {
+    "sympy_laplacian_N2": 0,
+    "sympy_laplacian_N4": 0,
+    "sympy_planar_N2_on_z0": "-x**2/2 - y**2/2",
+    "sympy_planar_N4_on_z0": "3*(x**2 + y**2)**2",
+    "sympy_helmholtz_residual": 0
+  },
+  "ideal_mesh_verification": {
+    "g_N_residual_m_s2": 5.715454811532443e-22,
+    "yukawa_rel_error": 8.256524145709381e-16
+  },
+  "protocols_10mm": {
+    "A1_A2": {
+      "A1_newton_1f_Nm": 7.039558226715037e-13,
+      "A1_yukawa_H_1f_Nm": 1.194526618649711e-17,
+      "A1_signal_to_newton": 1.696877247376827e-05,
+      "A2_single_angle_newton_Nm": 2.050010355996028e-13,
+      "A2_4angle_zflip_newton_Nm": 8.111851182965817e-14,
+      "A2_yukawa_H_1f_Nm": 4.3489068204502795e-17,
+      "A2_signal_to_newton": 0.0005361176779947105
+    },
+    "A3_rotor": {
+      "A3_raw_18mm_newton_Nm": 2.9772792465513643e-15,
+      "A3_3stop_newton_Nm": 6.936922904695157e-16,
+      "A3_yukawa_H_Nm": 1.0186537013731345e-17,
+      "A3_signal_to_newton": 0.014684518126670735
+    },
+    "A4_trace_canonical": {
+      "raw_single_axis_newton_2f_s2": 3.9941297068987765e-09,
+      "trace_ideal_newton_2f_s2": 4.506589606237546e-14,
+      "trace_remate_0p10um_drift10ppm_2f_s2": 2.7579271383460294e-14,
+      "suppression_factor": 144823.61231972635,
+      "yukawa_H_2f_s2": 8.78526510470925e-12,
+      "yukawa_B_2f_s2": 7.0282120837674e-14
+    }
+  },
+  "remate_spec_um": 0.1,
+  "remate_tolerance_sweep": [
+    {
+      "remate_um": 0.0,
+      "trace_newton_2f_s2": 5.0054005637863945e-14
+    },
+    {
+      "remate_um": 0.05,
+      "trace_newton_2f_s2": 5.277911490898142e-14
+    },
+    {
+      "remate_um": 0.1,
+      "trace_newton_2f_s2": 5.5504144668810086e-14
+    },
+    {
+      "remate_um": 0.25,
+      "trace_newton_2f_s2": 6.367875705654601e-14
+    }
+  ],
+  "uhv_cell_verification": {
+    "material": "Fused Silica (SiO2) + 500 nm inner Au Faraday film",
+    "R_cell_in_mm": 19.5,
+    "R_cell_out_mm": 21.0,
+    "wall_thickness_mm": 1.5000000000000013,
+    "neck_stalk_OD_mm": 3.6,
+    "radial_clearance_to_W_mm": 4.0,
+    "radial_clearance_at_X0_3mm_mm": 1.0,
+    "zoelly_buckling_MPa": 462.91616937430763,
+    "buckling_safety_factor": 4568.627380945548,
+    "yukawa_screening_factor": 0.0,
+    "wall_tolerance_sweep": [
+      {
+        "wall_tol_um": 5.0,
+        "cell_mass_g": 17.87302100106058,
+        "static_Hxx_DC_s2": 1.2723331416322156e-09,
+        "static_DC_vs_omega0_sq": 8.057143743596891e-08,
+        "trace_DC_residual_s2": 4.1359030627651384e-25,
+        "jitter_10nm_2f_leakage_s2": 5.770205158016783e-21
+      },
+      {
+        "wall_tol_um": 10.0,
+        "cell_mass_g": 17.8730200638538,
+        "static_Hxx_DC_s2": 1.2808000992739736e-09,
+        "static_DC_vs_omega0_sq": 8.110761379228921e-08,
+        "trace_DC_residual_s2": 1.0339757656912846e-25,
+        "jitter_10nm_2f_leakage_s2": 5.770618748323059e-21
+      },
+      {
+        "wall_tol_um": 25.0,
+        "cell_mass_g": 17.87301349558506,
+        "static_Hxx_DC_s2": 1.3062358074699126e-09,
+        "static_DC_vs_omega0_sq": 8.271834883053524e-08,
+        "trace_DC_residual_s2": 3.101927297073854e-25,
+        "jitter_10nm_2f_leakage_s2": 5.771032338629336e-21
+      }
+    ],
+    "wall_25um_jitter10nm_2f_s2": 5.771032338629336e-21
+  },
+  "phase0_ofhc_cu_calibration": {
+    "material": "OFHC Copper (99.99% Cu)",
+    "rho_Cu_kg_m3": 8960.0,
+    "chi_Cu_SI": -9.6e-06,
+    "machined_mass_kg": 9.608419593400122,
+    "raw_single_axis_newton_2f_s2": 1.8590858272110661e-09,
+    "trace_remate_0p10um_drift10ppm_2f_s2": 1.2836897225637237e-14,
+    "suppression_factor": 144823.61232106687,
+    "yukawa_unit_10mm_2f_s2": 1.6356566304040524e-08,
+    "reach_5sigma_300K_by_lam_mm": {
+      "2.0": 0.028040251070995174,
+      "3.0": 0.003003434556900495,
+      "5.0": 0.0007133125447540765,
+      "10.0": 0.0005059453499577546,
+      "20.0": 0.0012209005326080905,
+      "50.0": 0.013099840713352004
+    }
+  },
+  "monte_carlo_24runs_10mm": {
+    "remate_jitter_um": 0.1,
+    "raw_mean_s2": 4.477432840230014e-09,
+    "trace_mean_s2": 1.1793521226364312e-13,
+    "trace_p95_s2": 2.2315305623653482e-13,
+    "trace_max_s2": 2.7588192350695084e-13,
+    "mean_suppression": 37965.19083902399,
+    "samples_s2": [
+      2.918625590815535e-14,
+      1.1078962300552493e-13,
+      1.812478251044358e-13,
+      1.561083141425986e-13,
+      2.6122688604927738e-14,
+      2.0782793819689599e-13,
+      2.1916158712675126e-13,
+      1.912120442904318e-13,
+      2.2385743313826133e-13,
+      2.1079453662942184e-14,
+      1.829958224839831e-14,
+      1.0369984723005028e-13,
+      1.3883674165322496e-13,
+      8.86740507251916e-14,
+      1.9067190183615145e-13,
+      1.0895729838782724e-13,
+      3.446085576287072e-14,
+      8.141190461245567e-14,
+      3.6445986118317387e-14,
+      9.862359475063378e-14,
+      1.2816697863409132e-13,
+      4.843135682937358e-14,
+      2.7588192350695084e-13,
+      1.1128990885097287e-13
+    ]
+  },
+  "systematic_and_thermal_budget": {
+    "k_mech_N_m": 0.0006519421094430466,
+    "probe_amplitude_m": 0.0015,
+    "T_int_s": 1000000.0,
+    "sigma_K_thermal_300K_s2": 1.6399926727365732e-12,
+    "sigma_K_thermal_4K_s2": 9.702327495608345e-14,
+    "sigma_K_seismic_s2": 1.2e-15,
+    "sigma_K_radiometric_s2": 5.411255396374478e-16,
+    "sigma_K_magnetic_s2": 1.441563250148111e-18,
+    "sigma_K_patch_2f_s2": 2.7643967001671784e-20,
+    "sigma_uhv_wall_2f_s2": 5.771032338629336e-21,
+    "sigma_newton_mc_p95_s2": 2.2315305623653482e-13,
+    "total_noise_300K_s2": 1.6551057325609996e-12,
+    "total_noise_4K_s2": 2.433362595460002e-13
+  },
+  "discovery_reach_curve": [
+    {
+      "lam_mm": 2.0,
+      "yukawa_unit_2f_s2": 6.34069076859521e-10,
+      "isl_bound": 0.00024999999999999995,
+      "wep_baryon_bound": 0.00024999999999999995,
+      "reach_5sigma_300K": 0.013051462316681396,
+      "reach_5sigma_4K": 0.0019188466085684206,
+      "snr_H_at_bound_300K": 0.09577470858589876,
+      "snr_B_at_bound_4K": 0.6514329985618693
+    },
+    {
+      "lam_mm": 3.0,
+      "yukawa_unit_2f_s2": 5.919708178973359e-09,
+      "isl_bound": 0.00022649397030273684,
+      "wep_baryon_bound": 0.00022649397030273684,
+      "reach_5sigma_300K": 0.001397962266484596,
+      "reach_5sigma_4K": 0.00020553062092682536,
+      "snr_H_at_bound_300K": 0.8100861365603695,
+      "snr_B_at_bound_4K": 5.509981171695458
+    },
+    {
+      "lam_mm": 5.0,
+      "yukawa_unit_2f_s2": 2.492519757608473e-08,
+      "isl_bound": 0.00020000000000000004,
+      "wep_baryon_bound": 4.000000000000001e-05,
+      "reach_5sigma_300K": 0.00033201456628553333,
+      "reach_5sigma_4K": 4.881330605368539e-05,
+      "snr_H_at_bound_300K": 3.0119160469001764,
+      "snr_B_at_bound_4K": 4.097243480702534
+    },
+    {
+      "lam_mm": 10.0,
+      "yukawa_unit_2f_s2": 3.5141060418837e-08,
+      "isl_bound": 0.00024999999999999995,
+      "wep_baryon_bound": 2.0000000000000003e-06,
+      "reach_5sigma_300K": 0.00023549456288942796,
+      "reach_5sigma_4K": 3.4622782671572756e-05,
+      "snr_H_at_bound_300K": 5.307978174370479,
+      "snr_B_at_bound_4K": 0.288827160279366
+    },
+    {
+      "lam_mm": 20.0,
+      "yukawa_unit_2f_s2": 1.4562575440534758e-08,
+      "isl_bound": 0.00030000000000000014,
+      "wep_baryon_bound": 3.000000000000001e-07,
+      "reach_5sigma_300K": 0.0005682737024503346,
+      "reach_5sigma_4K": 8.354849749608046e-05,
+      "snr_H_at_bound_300K": 2.639573137965321,
+      "snr_B_at_bound_4K": 0.017953644230051777
+    },
+    {
+      "lam_mm": 50.0,
+      "yukawa_unit_2f_s2": 1.357226893100478e-09,
+      "isl_bound": 0.00040000000000000013,
+      "wep_baryon_bound": 8.000000000000003e-08,
+      "reach_5sigma_300K": 0.0060973804047606255,
+      "reach_5sigma_4K": 0.0008964464997820581,
+      "snr_H_at_bound_300K": 0.3280097135547701,
+      "snr_B_at_bound_4K": 0.00044620621542640544
+    }
+  ],
+  "elapsed_seconds": 324.94339537620544
+}

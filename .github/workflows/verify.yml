@@ -1,0 +1,22 @@
+name: Verify Dual-Track Hardware Falsification Suite
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+      - name: Install pinned dependencies
+        run: pip install -r requirements-lock.txt
+      - name: Run Track A and Track B solvers and invariant checks
+        run: python -u verify_all.py
